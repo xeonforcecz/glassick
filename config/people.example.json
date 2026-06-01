@@ -1,0 +1,29 @@
+[
+  {
+    "key": "alex",
+    "name": "Alex",
+    "vocative": "Alexi",
+    "gender": "m",
+    "born": "1986-05-04",
+    "nameday": "07-12",
+    "aliases": ["Al"]
+  },
+  {
+    "key": "sam",
+    "name": "Sam",
+    "vocative": "Sam",
+    "gender": "f",
+    "fullName": "Samantha",
+    "born": "1989-11-21",
+    "aliases": ["Sammy"]
+  },
+  {
+    "key": "robin",
+    "name": "Robin",
+    "vocative": "Robine",
+    "gender": "m",
+    "born": "2016-09-01",
+    "nameday": "01-03",
+    "aliases": ["Robík"]
+  }
+]

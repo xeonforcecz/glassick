@@ -1,0 +1,35 @@
+{
+  "name": "glassick",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A modern, modular photo-frame dashboard for the Raspberry Pi. Replaces MagicMirror + MMM-GooglePhotos: syncs a Google Photos album to a local cache and shows it (plus clock/weather/calendar modules) in a Chromium kiosk.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/importer",
+    "packages/client"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @glassick/shared && npm run build --workspace @glassick/client && npm run build --workspace @glassick/server && npm run build --workspace @glassick/importer",
+    "predev": "npm run build --workspace @glassick/shared",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace @glassick/server",
+    "dev:client": "npm run dev --workspace @glassick/client",
+    "start": "npm run start --workspace @glassick/server",
+    "import": "npm run start --workspace @glassick/importer --",
+    "login": "npm run login --workspace @glassick/importer",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "voice:simulate": "python3 services/voice/wake.py --simulate",
+    "voice:enroll": "python3 services/voice/enroll.py",
+    "voice:index": "python3 services/voice/index_faces.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.7.3"
+  }
+}

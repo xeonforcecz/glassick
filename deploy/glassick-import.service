@@ -1,0 +1,14 @@
+[Unit]
+Description=Glassick photo sync (Google Photos album -> local cache)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/glassick
+# Pi has no Google Chrome — use Playwright's bundled Chromium for the scrape.
+Environment=GLASSICK_CHROME_CHANNEL=bundled
+ExecStart=/usr/bin/node packages/importer/dist/index.js sync
+# A wedged headless browser must never hang forever.
+TimeoutStartSec=1800

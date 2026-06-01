@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Glassick photo sync
+
+[Timer]
+# Every night at ~03:30 with up to 30 min jitter; catch up if the Pi was off.
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=1800
+Persistent=true
+
+[Install]
+WantedBy=timers.target

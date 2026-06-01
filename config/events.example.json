@@ -1,0 +1,15 @@
+[
+  {
+    "key": "new_home_2021",
+    "label": "Stěhování do nového domu",
+    "date": "2021-05-01",
+    "aliases": ["stěhování", "nový domov"]
+  },
+  {
+    "key": "summer_holiday_2024",
+    "label": "Letní dovolená 2024",
+    "from": "2024-07-10",
+    "to": "2024-07-24",
+    "aliases": ["dovolená", "léto 2024"]
+  }
+]

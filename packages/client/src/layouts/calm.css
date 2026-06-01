@@ -1,0 +1,249 @@
+/* calm.css — the "Calm" kiosk layout (design direction D, developed).
+   A full-bleed photo collage is the hero; a quiet clock + weather sit above and
+   an always-on "Program rodiny" agenda below. No glass — pure type over soft
+   corner scrims, so photo centres stay pure while text stays legible over any
+   image (including a pure-white photo, the brief's #1 constraint).
+
+   Everything is nested under `.calm` so it never bleeds into the grid layout.
+   The stage (.frame) is a fixed 1080×1920 portrait canvas scaled to fit the
+   viewport; it is a `size` container, so every inner measurement uses cq units
+   (cqmin ≈ "vmin within the frame") and stays resolution-independent from this
+   preview up to the 2160×3840 wall. */
+
+.calm {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  overflow: hidden;
+}
+
+/* The portrait wall canvas (2160×3840 @1×; authored at 1080×1920). */
+.calm .frame {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  container-type: size;
+  background: var(--cm-bg);
+  overflow: hidden;
+  transform-origin: center center;
+
+  /* tokens */
+  --font: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fg: rgba(255, 255, 255, 0.96);
+  --fg-dim: rgba(255, 255, 255, 0.7);
+  --ss: 0.7; /* scrim strength 0..1 (config calm.scrim / 10) */
+  --accent: #e8b84b;
+  --clock-font: var(--font);
+  --clock-weight: 300;
+  --cm: 4.6cqmin; /* calm margin */
+  color: var(--fg);
+}
+
+/* ── Themes (set background tone only; photos are the hero) ──────────────────*/
+.calm .frame[data-theme="midnight"] { --cm-bg: #08090c; }
+.calm .frame[data-theme="charcoal"] { --cm-bg: #111316; }
+.calm .frame[data-theme="warm"]     { --cm-bg: #0d0b08; }
+.calm .frame[data-theme="slate"]    { --cm-bg: #0a0e14; }
+
+/* ── Photo layer (z0): crossfading slideshow ────────────────────────────────*/
+.calm .ph-layer { position: absolute; inset: 0; z-index: 0; }
+.calm .ph-slot {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--ph-fade, 1500ms) ease-in-out;
+}
+.calm .ph-cell { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.calm .ph-fill {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(7cqmin) brightness(0.5) saturate(1.05);
+  transform: scale(1.12);
+}
+.calm .ph-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.calm .ph-img.contain { object-fit: contain; }
+.calm .ph-img.cover { object-fit: cover; }
+
+.calm .ph-collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 0.7cqmin;
+  padding: 0.7cqmin;
+  background: var(--cm-bg);
+}
+.calm .ph-collage .ph-cell { border-radius: 0.8cqmin; }
+
+.calm .ph-cap {
+  position: absolute;
+  left: 2.4cqmin;
+  bottom: 2.4cqmin;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2cqmin;
+  padding: 1.1cqmin 1.6cqmin;
+  border-radius: 1.4cqmin;
+  background: rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.calm .ph-cap-place { font-size: 2.3cqmin; font-weight: 500; letter-spacing: 0.01em; }
+.calm .ph-cap-date { font-size: 1.7cqmin; color: var(--fg-dim); }
+
+.calm .ph-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqmin;
+}
+.calm .ph-empty-title { font-size: 6cqmin; font-weight: 300; }
+.calm .ph-empty-sub { font-size: 2.4cqmin; color: var(--fg-dim); }
+
+/* ── Scrim (z5): concentrated legibility wedges behind text only ─────────────
+   TL clock · TR weather · BL agenda, plus a thin bottom fade to the bg. */
+.calm .calm-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 38% at 0% 0%, rgba(0, 0, 0, calc(1.35 * var(--ss))), transparent 72%),
+    radial-gradient(74% 40% at 100% 0%, rgba(0, 0, 0, calc(1.42 * var(--ss))), transparent 74%),
+    radial-gradient(90% 58% at 0% 100%, rgba(0, 0, 0, calc(1.15 * var(--ss))), transparent 74%),
+    linear-gradient(to top, var(--cm-bg) 0%, rgba(0, 0, 0, calc(0.45 * var(--ss))) 8%, transparent 24%);
+}
+
+/* ── Overlay grid (z10): clock+weather top · spacer · agenda bottom ──────────*/
+.calm .calm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: var(--cm);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.calm .calm-overlay > * {
+  text-shadow:
+    0 0 0.45cqmin rgba(0, 0, 0, 0.6),
+    0 0.14cqmin 0.7cqmin rgba(0, 0, 0, 0.82),
+    0 0.2cqmin 2.4cqmin rgba(0, 0, 0, 0.55);
+}
+.calm .calm-overlay svg {
+  filter: drop-shadow(0 0.08cqmin 0.45cqmin rgba(0, 0, 0, 0.7));
+}
+
+/* ── top row: clock (left) · weather (right) ─────────────────────────────────*/
+.calm .calm-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cm);
+}
+
+.calm .calm-clock { line-height: 1; }
+.calm .calm-time {
+  font-family: var(--clock-font);
+  font-weight: var(--clock-weight);
+  font-size: 10.5cqmin;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+}
+.calm .calm-time .colon { opacity: 0.55; }
+.calm .calm-time .sec {
+  font-size: 3.6cqmin;
+  font-weight: 400;
+  color: var(--fg-dim);
+  margin-left: 0.8cqmin;
+}
+.calm .calm-date {
+  font-size: 3.1cqmin;
+  font-weight: 300;
+  color: var(--fg-dim);
+  margin-top: 1cqmin;
+  letter-spacing: 0.01em;
+}
+
+.calm .calm-wx {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.4cqmin;
+  text-align: right;
+}
+.calm .calm-wx-now { display: flex; align-items: center; gap: 1.8cqmin; }
+.calm .calm-wx-icon { font-size: 6.4cqmin; }
+.calm .calm-wx-temp {
+  font-size: 7cqmin;
+  font-weight: 200;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.calm .calm-wx-meta { display: flex; flex-direction: column; gap: 0.2cqmin; }
+.calm .calm-wx-place { font-size: 2.7cqmin; font-weight: 500; }
+.calm .calm-wx-cond { font-size: 2.2cqmin; color: var(--fg-dim); }
+
+.calm .calm-wx-days { display: flex; gap: 2.6cqmin; padding-top: 1.2cqmin; }
+.calm .calm-wx-day { display: flex; flex-direction: column; align-items: center; gap: 0.5cqmin; }
+.calm .calm-wx-day-name { font-size: 1.7cqmin; color: var(--fg-dim); letter-spacing: 0.04em; }
+.calm .calm-wx-day.is-today .calm-wx-day-name { color: var(--accent); }
+.calm .calm-wx-day-icon { font-size: 2.9cqmin; }
+.calm .calm-wx-day-hi { font-size: 2cqmin; font-weight: 500; }
+
+/* hourly strip — current day, anchored at "teď" */
+.calm .calm-wx-hours { display: flex; gap: 2.5cqmin; padding-top: 1cqmin; }
+.calm .calm-wx-hour { display: flex; flex-direction: column; align-items: center; gap: 0.45cqmin; }
+.calm .calm-wx-hour-t { font-size: 1.7cqmin; color: var(--fg-dim); letter-spacing: 0.03em; }
+.calm .calm-wx-hour.is-now .calm-wx-hour-t { color: var(--accent); font-weight: 600; }
+.calm .calm-wx-hour-icon { font-size: 2.8cqmin; }
+.calm .calm-wx-hour-temp { font-size: 2.1cqmin; font-weight: 500; }
+
+/* ── bottom: always-on calendar agenda ───────────────────────────────────────*/
+.calm .calm-cal { align-self: end; max-width: 82%; }
+.calm .calm-cal-kicker {
+  font-size: 2.1cqmin;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2cqmin;
+  font-weight: 600;
+}
+.calm .calm-cal-list { display: flex; flex-direction: column; }
+.calm .calm-cal--comfy .calm-cal-list { gap: 1.6cqmin; }
+.calm .calm-cal--compact .calm-cal-list { gap: 0.9cqmin; }
+.calm .calm-day {
+  font-size: 1.9cqmin;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-top: 1.8cqmin;
+  margin-bottom: 0.3cqmin;
+}
+.calm .calm-day:first-child { margin-top: 0; }
+.calm .calm-ev { display: flex; align-items: baseline; gap: 2cqmin; }
+.calm .calm-ev-dot {
+  width: 1cqmin;
+  height: 1cqmin;
+  border-radius: 50%;
+  flex-shrink: 0;
+  align-self: center;
+}
+.calm .calm-ev-time {
+  font-size: 3cqmin;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  min-width: 8cqmin;
+  color: var(--fg);
+}
+.calm .calm-ev-title { font-size: 3.1cqmin; font-weight: 300; color: var(--fg); text-wrap: pretty; }
+.calm .calm-cal--compact .calm-ev-time,
+.calm .calm-cal--compact .calm-ev-title { font-size: 2.5cqmin; }

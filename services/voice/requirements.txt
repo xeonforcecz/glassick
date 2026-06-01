@@ -1,0 +1,11 @@
+# Glassick local voice + vision services (run on the Mac mini).
+# Face recognition (enroll.py, index_faces.py, greeter.py):
+insightface>=0.7.3
+onnxruntime>=1.17
+opencv-python>=4.9
+numpy>=1.26
+# Wake word + mic (wake.py); not needed for --simulate:
+openwakeword>=0.6.0
+sounddevice>=0.4.6
+# Shared:
+requests>=2.31

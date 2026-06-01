@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+packages/*/dist/
+packages/client/.svelte-kit/
+
+# runtime data — never commit photos or the logged-in browser profile
+cache/
+sample-photos/
+.browser-profile/
+
+# YOUR local config — only the *.example.json templates are committed
+config/*.json
+!config/*.example.json
+
+# secrets — only the *.example template is committed
+secrets/*
+!secrets/voice.env.example
+
+# screenshots of a running frame may contain real photos
+*-screen.png
+frame-preview.png
+
+# logs / os
+*.log
+.DS_Store
+*.local
+
+# pi build artifacts
+deploy/pi/
+deploy/pi-cache/

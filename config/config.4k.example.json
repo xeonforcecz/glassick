@@ -1,0 +1,66 @@
+{
+  "app": {
+    "title": "Glassick",
+    "locale": "cs-CZ",
+    "timezone": "Europe/Prague",
+    "theme": "dark",
+    "layout": "calm",
+    "calm": { "theme": "midnight", "accent": "#e8b84b", "scrim": 7, "clockFont": "thin" }
+  },
+  "server": {
+    "port": 8080,
+    "host": "0.0.0.0"
+  },
+  "cacheDir": "./cache/photos",
+  "image": {
+    "maxEdge": 2560,
+    "quality": 84,
+    "downscale": true
+  },
+  "photoSource": {
+    "adapter": "google-photos-scrape",
+    "albumUrl": "https://photos.google.com/share/REPLACE_WITH_YOUR_SHARED_ALBUM_URL",
+    "chromeChannel": "chrome"
+  },
+  "voice": {
+    "enabled": false,
+    "wakeWord": "Rámečku",
+    "peopleFile": "config/people.json",
+    "eventsFile": "config/events.json",
+    "greeting": { "cooldownMin": 20, "durationSec": 45, "offer": ["fotky", "zprávy", "shrnutí dne"] }
+  },
+  "modules": [
+    {
+      "id": "photos",
+      "type": "photos",
+      "region": "fullscreen",
+      "options": { "intervalSec": 18, "transition": "kenburns", "shuffle": true, "scrim": 0.28, "minPerView": 7, "maxPerView": 7, "collageStyle": "mosaic", "showCaption": false }
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "region": "top-left",
+      "order": 0,
+      "options": { "showSeconds": false, "showDate": true, "hour12": false }
+    },
+    {
+      "id": "weather",
+      "type": "weather",
+      "region": "top-right",
+      "order": 0,
+      "options": { "lat": 50.0755, "lon": 14.4378, "place": "Praha", "units": "metric", "refreshMin": 30, "forecastDays": 10, "hourlyHours": 12, "detail": "full" }
+    },
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "region": "top-left",
+      "order": 1,
+      "options": {
+        "icsUrls": [],
+        "maxEvents": 8,
+        "refreshMin": 10,
+        "density": "comfy"
+      }
+    }
+  ]
+}

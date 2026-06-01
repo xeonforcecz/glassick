@@ -1,0 +1,19 @@
+# Appliance-style kiosk for Raspberry Pi OS Lite using `cage` (a minimal
+# Wayland kiosk compositor):  sudo apt install -y cage chromium-browser
+# For Pi OS *Desktop*, prefer the autostart approach in deploy/README.md instead.
+[Unit]
+Description=Glassick kiosk (Chromium via cage)
+After=glassick-server.service systemd-user-sessions.target
+Wants=glassick-server.service
+
+[Service]
+User=pi
+TTYPath=/dev/tty1
+PAMName=login
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/bin/cage -- /home/pi/glassick/deploy/kiosk.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

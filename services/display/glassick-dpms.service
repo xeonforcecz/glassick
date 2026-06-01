@@ -1,0 +1,13 @@
+[Unit]
+Description=Glassick display power agent (presence -> HDMI on/off)
+After=network-online.target
+
+[Service]
+# Edit the path to match where the bundle lives on the Pi (e.g. ~/glassick).
+Environment=GLASSICK_SERVER_URL=http://localhost:8080
+ExecStart=/usr/bin/python3 %h/glassick/services/display/dpms_agent.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

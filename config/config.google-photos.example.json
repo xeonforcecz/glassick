@@ -1,0 +1,51 @@
+{
+  "app": {
+    "title": "Glassick",
+    "locale": "en-US",
+    "timezone": "Europe/London",
+    "theme": "dark"
+  },
+  "server": {
+    "port": 8080,
+    "host": "0.0.0.0"
+  },
+  "cacheDir": "./cache/photos",
+  "image": {
+    "maxEdge": 1920,
+    "quality": 82,
+    "downscale": true
+  },
+  "photoSource": {
+    "adapter": "google-photos-scrape",
+    "albumUrl": "https://photos.google.com/share/REPLACE_WITH_YOUR_SHARED_ALBUM_URL"
+  },
+  "voice": {
+    "enabled": false
+  },
+  "modules": [
+    {
+      "id": "photos",
+      "type": "photos",
+      "region": "fullscreen",
+      "options": { "intervalSec": 20, "transition": "kenburns", "shuffle": true, "scrim": 0.25 }
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "region": "top-left",
+      "options": { "showSeconds": false, "showDate": true, "hour12": false }
+    },
+    {
+      "id": "weather",
+      "type": "weather",
+      "region": "top-right",
+      "options": { "lat": 51.5074, "lon": -0.1278, "place": "London", "units": "metric", "refreshMin": 30 }
+    },
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "region": "bottom-left",
+      "options": { "icsUrls": [], "maxEvents": 8, "refreshMin": 60 }
+    }
+  ]
+}

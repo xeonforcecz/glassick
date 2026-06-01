@@ -1,0 +1,18 @@
+[Unit]
+Description=Glassick server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/glassick
+ExecStart=/usr/bin/node packages/server/dist/index.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# Uncomment for the 4K portrait wall layout (see deploy/README.md):
+# Environment=GLASSICK_CONFIG=config/config.4k.json
+
+[Install]
+WantedBy=multi-user.target
